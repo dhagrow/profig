@@ -348,9 +348,9 @@ class ConfigSection(abc.MutableMapping):
 
     def adapt(self, encode=True):
         """value -> str"""
-        if not self._root.coercer:
-            return value
-        value = self._root.coercer.adapt(self.value(), self._type)
+        value = self.value()
+        if self._root.coercer:
+            value = self._root.coercer.adapt(value, self._type)
         if encode and isinstance(value, str):
             value = value.encode(self._root.encoding)
         return value
