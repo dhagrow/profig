@@ -510,6 +510,14 @@ a = 1
 """)
 
 class TestCoercer(unittest.TestCase):
+    def test_write_without_coercer(self):
+        c = profig.Config(coercer=None)
+        c['a'] = 'hello'
+        c['a.child'] = b'world'
+        buf = io.BytesIO()
+        c.write(buf)
+        self.assertEqual(buf.getvalue(), b'[a] = hello\nchild = world\n')
+
     def test_datetime_date(self):
         c = profig.Config()
         dt = datetime.date(2014, 12, 30)
